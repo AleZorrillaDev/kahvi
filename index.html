@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAHVI POS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2c2420">
+</head>
+<body>
+
+<header class="header">
+  <h1>KAHVI</h1>
+  <p>Cafetería Móvil</p>
+  <button onclick="showDailyReport()" style="position:absolute; right:10px; top:10px; background:transparent; border:none; color:var(--accent); cursor:pointer;">📊</button>
+</header>
+
+<main class="container">
+  <section id="products" class="products"></section>
+
+  <section class="order" id="orderPanel">
+    <div class="mobile-close-header">
+      <h2>Pedido Actual</h2>
+      <button onclick="toggleCart()" class="close-btn">&times;</button>
+    </div>
+    <div id="orderList"></div>
+    
+    <div class="total-section">
+      <span>Total:</span>
+      <span>S/ <span id="total">0.00</span></span>
+    </div>
+    
+    <button class="btn primary" onclick="startCheckout()">Cobrar</button>
+  </section>
+</main>
+
+<div id="mobileCartBar" class="mobile-cart-bar" onclick="toggleCart()">
+  <div class="cart-info">
+    <span id="cartCount">0 items</span>
+    <strong>Total: S/ <span id="cartTotal">0.00</span></strong>
+  </div>
+  <button class="btn-mini">Ver Pedido</button>
+</div>
+
+<div id="modal" class="modal hidden"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
